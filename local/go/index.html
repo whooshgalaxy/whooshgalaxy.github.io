@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- the local test app's friend links (written by scripts/build.mjs) -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A friend challenged you · Whoosh Galaxy</title>
+<meta name="description" content="A friend sent you a paper plane challenge from the Whoosh Galaxy app. Open it in the app, or get the app on Google Play.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14214a">
+<link rel="icon" href="../../img/icons/icon.svg" type="image/svg+xml"><link rel="icon" href="../../img/icons/favicon-32.png" sizes="32x32">
+<style>
+/* the page a friend challenge link from the phone app lands on when the app is not installed (or the link was opened
+   outside Android). An app challenge plays only in the app (its world, plane and settings may not be in the free web
+   game), so: Android tries the app, then Google Play; other devices are told it needs the app */
+@font-face{font-family:"Baloo 2";font-weight:400 800;font-display:swap;src:url(../fonts/baloo-2.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:200 1000;font-display:swap;src:url(../fonts/nunito.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:18px;color:#fff;font:17px/1.5 Nunito,system-ui,sans-serif;
+  background:radial-gradient(circle at 80% 15%,#2a3f86 0,#14214a 62%)}
+main{width:min(460px,100%);text-align:center}
+img{width:100%;height:auto;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.45);aspect-ratio:16/10;object-fit:cover}
+h1{font:800 clamp(28px,7vw,38px)/1.1 "Baloo 2",system-ui,sans-serif;margin:18px 0 6px;color:#ffd23f}
+p{margin:6px 0 18px;color:#e3ecf8}
+a.b{display:block;margin:10px 0;padding:14px 18px;border-radius:16px;font:800 20px/1.2 "Baloo 2",system-ui,sans-serif;text-decoration:none;border:2px solid #fff}
+a.app{background:linear-gradient(90deg,#ffd23f,#ff9b2f);color:#1d2b3a}
+a.play{background:#2f6fd2;color:#fff}
+.needs{font-size:15px;background:rgba(255,255,255,.08);border-radius:12px;padding:10px 14px}
+small a{color:#ffd23f}
+small{display:block;color:#b9c8dd;margin-top:14px;font-size:13px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img src="../../img/art/title-crew.jpg" alt="Orbi, Planu and the Orbiteers flying paper planes" width="900" height="560">
+  <h1>⚔️ A friend challenged you!</h1>
+  <p id="who">Beat their paper plane throw in Whoosh Galaxy.</p>
+  <a class="b app" id="app" href="#" hidden>📲 Open in the app</a>
+  <a class="b play" id="play" href="https://play.google.com/store/apps/details?id=io.github.whooshgalaxy">▶ Get Whoosh Galaxy on Google Play</a>
+  <p class="needs" id="needs" hidden>📱 This challenge plays in the <b>Whoosh Galaxy app for Android</b>. Open this link on an Android phone with the app.</p>
+  <small>App challenges play only in the app. Want a taste first? <a href="../../play/">Try the free web game</a> (without this challenge).</small>
+</main>
+<script>
+{
+  const h = location.hash, PKG = 'io.github.whooshgalaxy.local', STORE = 'https://play.google.com/store/apps/details?id=io.github.whooshgalaxy';
+  // the challenger's name, when the link carries one: #c=2~Name~38.1~...
+  const m = h.match(/[#&]c=2~([^~]*)~([\d.]+)/);
+  if (m) { let n = ''; try { n = decodeURIComponent(m[1]).replace(/\./g, ' ').replace(/\+/g, '&').trim().slice(0, 24) } catch (e) {}
+    document.getElementById('who').textContent = (n ? n + ' threw ' : 'Your friend threw ') + (+m[2]).toFixed(1) + ' m. Can you beat it?' }
+  if (!/Android/i.test(navigator.userAgent)) document.getElementById('needs').hidden = false;
+  else {
+    // the app if it is installed, else Google Play: Chrome follows the fallback when no app takes the link
+    const intent = 'intent://whooshgalaxy.github.io/local/go/#Intent;scheme=https;package=' + PKG + ';S.h=' + encodeURIComponent(h) +
+      ';S.browser_fallback_url=' + encodeURIComponent(STORE) + ';end';
+    const a = document.getElementById('app'); a.href = intent; a.hidden = false;
+    if (h && !sessionStorage.getItem('wg-tried')) { sessionStorage.setItem('wg-tried', '1'); setTimeout(() => { location.href = intent }, 250) }
+  }
+}
+</script>
+</body>
+</html>
