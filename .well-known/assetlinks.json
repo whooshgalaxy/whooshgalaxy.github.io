@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.whooshgalaxy",
+    "sha256_cert_fingerprints": ["9C:FB:EC:8D:43:8F:6B:A3:EF:AC:9B:83:5E:86:4B:FF:1F:26:F9:8F:C9:51:4A:C2:18:BF:C6:37:77:7E:F9:7C"]
+  }
+}]
